@@ -1,0 +1,17 @@
+{
+  "name": "mmm-pecron",
+  "version": "1.0.0",
+  "description": "MagicMirror² module for Pecron portable power stations: built-in cloud + LAN polling, encrypted credential storage, multi-device support — displays SOC, PV/DC input, AC input/output, DC/USB output, ETA and daily energy totals",
+  "main": "MMM-Pecron.js",
+  "scripts": { "test": "echo no dependencies" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fbthpg/MMM-Pecron.git"
+  },
+  "homepage": "https://github.com/fbthpg/MMM-Pecron#readme",
+  "bugs": {
+    "url": "https://github.com/fbthpg/MMM-Pecron/issues"
+  },
+  "keywords": ["magicmirror", "mm", "module", "pecron", "solar", "battery", "power-station"],
+  "license": "MIT"
+}

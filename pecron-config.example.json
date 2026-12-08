@@ -1,0 +1,23 @@
+{
+  "_comment": "MMM-Pecron configuration. Copy this file to pecron-config.json (same folder) and fill in your details — or put the same keys inline in MagicMirror's config/config.js. If this file exists it takes precedence over inline config. Only three values are required: username, password, ip.",
+
+  "_comment_required": "username / password = your Pecron account (the one you use in the official app). On first run the password is encrypted with AES-256-GCM into credentials.enc.json — after that you may delete it from this file. ip = the battery's local IP address (e.g. 192.168.0.50). Used for direct LAN reads (TCP 6607) on firmware that answers them; if your unit's firmware doesn't return LAN data, the module falls back to the cloud API automatically.",
+
+  "username": "you@example.com",
+  "password": "CHANGE-ME-BEFORE-FIRST-RUN",
+  "ip": "192.168.0.50",
+
+  "_comment_region": "region = one of: na | eu | cn — must match where your Pecron account was created, or login fails with a region error code. Optional; defaults to 'na'. The module also auto-retries known regional domain fallbacks for codes 5015/5031/5420.",
+  "region": "na",
+
+  "_comment_optional": "Everything below is optional. updateIntervalMinutes: cloud polling cadence, clamped to a minimum of 5 (Pecron cloud enforces roughly 1280 polls/day/account). localPollSeconds: how often watts are read directly from the unit over the LAN (does not touch the cloud quota); clamped to 5–600.",
+  "updateIntervalMinutes": 8,
+  "localPollSeconds": 20,
+
+  "_comment_source": "source = one of: auto | local | cloud. 'auto' (default) reads watts over the LAN when the unit is reachable and uses the cloud otherwise; 'cloud' disables LAN entirely; 'local' prefers LAN.",
+  "source": "auto",
+
+  "_comment_advanced": "MULTI-DEVICE / MULTI-ACCOUNT: instead of the flat keys above, use 'accounts' and 'devices' arrays (see README section 'Multiple devices & accounts'), e.g. accounts: [{name:'home', username:'you@example.com', password:'...', region:'na'}], devices: [{name:'MyStation', account:'home'}, {name:'E3600', account:'home', source:'auto', ip:null}]. Setting 'autoDetect': true (or listing no devices at all) monitors every device bound to your account(s) automatically. productKey/deviceKey may be pinned per device but are otherwise resolved automatically from the cloud device list.",
+
+  "autoDetect": false
+}

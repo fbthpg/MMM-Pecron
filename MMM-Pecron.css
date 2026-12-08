@@ -1,0 +1,331 @@
+/* MMM-Pecron.css — compact flow layout: totals row / SOC gauge / individual flows. */
+
+.pecron-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.pecron-fatal {
+  font-size: 16px;
+  padding: 8px 0;
+}
+
+.dimmed {
+  color: #9aa0a6;
+}
+
+/* ----- card frame ----- */
+
+.pecron-card {
+  width: 340px;
+  padding: 10px 0 8px 0;
+  border-bottom: 1px solid #1c1c1e;
+  box-sizing: content-box;
+}
+
+.pecron-card-error .pecron-name {
+  color: #f87171;
+}
+
+.pecron-header {
+  margin-bottom: 4px;
+}
+
+.pecron-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pecron-name {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.pecron-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.pecron-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  border-radius: 9px;
+  border: 1px solid #333;
+  color: #bbb;
+}
+
+.badge-ok {
+  color: #34d399;
+  border-color: #14532d;
+}
+
+.badge-off {
+  color: #f87171;
+  border-color: #7f1d1d;
+}
+
+.badge-eco {
+  color: #4ade80;
+  border-color: #166534;
+}
+
+.badge-heat {
+  color: #fb923c;
+  border-color: #7c2d12;
+}
+
+.badge-ups {
+  color: #a78bfa;
+  border-color: #4c1d95;
+}
+
+.badge-lan {
+  color: #7dd3fc;
+  border-color: #0c4a6e;
+}
+
+.pecron-energy {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+}
+
+.pecron-updated {
+  font-size: 10px;
+}
+
+.pecron-error-line {
+  font-size: 11px;
+  color: #f87171;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+/* ----- body: vertical flow, no absolute positioning ----- */
+
+.pecron-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.pecron-align-left { text-align: left; }
+.pecron-align-right { text-align: right; }
+
+/* ----- totals row (INPUT / OUTPUT) ----- */
+
+.pecron-toprow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.pecron-corner {
+  max-width: 150px;
+}
+
+.pecron-corner-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9aa0a6;
+  text-transform: uppercase;
+}
+
+.pecron-corner-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pecron-unit {
+  font-size: 0.5em;
+  font-weight: 400;
+  color: #9aa0a6;
+  margin-left: 3px;
+}
+
+/* ----- gauge ----- */
+
+.pecron-gauge-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: -22px auto -18px auto; /* pull the ring up toward the totals row */
+}
+
+.pecron-gauge-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pecron-ring-track {
+  fill: none;
+  stroke: #2a2a2e;
+  stroke-width: 13;
+}
+
+.pecron-ring-progress {
+  fill: none;
+  stroke-width: 13;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1.2s ease;
+}
+
+.pecron-ring-charge {
+  stroke: #34d399;
+}
+
+.pecron-ring-drain {
+  stroke: #fb923c;
+}
+
+.pecron-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.pecron-eta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.pecron-eta-icon {
+  display: inline-flex;
+  width: 13px;
+  height: 13px;
+}
+
+.pecron-eta-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pecron-soc {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1;
+}
+
+.pecron-soc-number {
+  font-size: 54px;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.pecron-bolt {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  color: #34d399;
+  align-self: flex-start;
+  margin-top: 7px;
+}
+
+.pecron-bolt svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pecron-pct-sign {
+  font-size: 21px;
+  color: #9aa0a6;
+  align-self: flex-end;
+  margin-bottom: 6px;
+}
+
+.pecron-status {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #9aa0a6;
+  text-transform: uppercase;
+}
+
+/* ----- individual flow rows (bottom) ----- */
+
+.pecron-bottomrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 2px;
+}
+
+.pecron-indcol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pecron-indcol-mirror {
+  align-items: flex-end;
+}
+
+.pecron-ind-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pecron-ind-value {
+  font-size: 28px; /* ~2px smaller than the totals */
+  font-weight: 400;
+  color: #8b909a;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  min-width: 5.5ch;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+
+.pecron-indcol-mirror .pecron-ind-value {
+  text-align: right;
+}
+
+/* Active states: inputs glow green, outputs glow orange — bold while flowing. */
+.pecron-ind-value.val-on-in {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.pecron-ind-value.val-on-out {
+  color: #fb923c;
+  font-weight: 700;
+}
+
+.pecron-ind-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9aa0a6;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
